@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Sweet 17th!</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 400px;
+        }
+        h1 { color: #d81b60; font-size: 2rem; margin-bottom: 10px; }
+        p { color: #880e4f; font-size: 1.1rem; }
+        .btn {
+            background: #f06292;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        .btn:hover { background: #e91e63; transform: scale(1.05); }
+        .heart {
+            position: absolute;
+            color: #f48fb1;
+            font-size: 20px;
+            animation: moveUp 3s linear infinite;
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        #surprise { display: none; margin-top: 25px; animation: zoomIn 0.8s; }
+        @keyframes zoomIn { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="title">widihh, udah 17 tahun nih! ✨🎂🥳</h1>
+    <p>nih, member kasih sedikit ucapan khusus etmin...</p>
+    <p>✨🎂 Maaf kalo Member cuma bisa ngasih ucapan beginian doang ✨🎂</p>
+    <button class="btn" onclick="openSurprise()">Klik ini min.. 🎁</button>
+
+    <div id="surprise">
+        <p><strong>Selamat Ulang Tahun yang ke-17!</strong></p>
+        <p>Semoga di umur baru ini Etmin bahagia selalu, makin sabar tiap ada gebrakan. ✨💖</p>
+        <p>gausah khawatir ama musang dan haiwan - haiwan lainnya, ntar biar di sikat ama kaichoulingo</p>
+        <p>"Dewasa memang ga se-enak itu, tapi member yakin, Etmin pasti bisa melalui segala gebrakannya".</p>
+        <p style="font-size: 0.9rem; color: #ad1457;">- Dari Member Juragan Doksli Spesialmu -</p>
+        <p>✨🎂 SELAMAT ULANG TAHUN! ✨🎂</p>
+    </div>
+</div>
+
+<script>
+    function openSurprise() {
+        document.getElementById('surprise').style.display = 'block';
+        document.querySelector('.btn').style.display = 'none';
+        document.getElementById('title').innerText = "Happy Birthday Etmin! ✨🎂🥳";
+        
+        // Munculin efek hati bertebaran
+        for (let i = 0; i < 30; i++) {
+            createHeart();
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        document.body.appendChild(heart);
+        
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+</script>
+
+</body>
+</html>
